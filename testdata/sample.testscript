@@ -1,0 +1,19 @@
+# Set up
+
+[short] skip
+exec go test ./...
+
+-- go.mod --
+module example.com/test
+
+-- testdata/input.txt --
+plain content
+
+-- testdata/foo.go --
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello, World!")
+}

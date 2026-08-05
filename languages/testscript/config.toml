@@ -1,0 +1,4 @@
+name = "Testscript"
+grammar = "testscript"
+path_suffixes = ["testscript"]
+line_comments = ["#"]

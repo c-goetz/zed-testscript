@@ -1,0 +1,11 @@
+id = "testscript"
+name = "Testscript"
+version = "0.0.1"
+schema_version = 1
+authors = ["github.com/c-goetz"]
+description = "Testscript language support"
+repository = "https://github.com/c-goetz/zed-testscript"
+
+[grammars.testscript]
+repository = "https://github.com/c-goetz/tree-sitter-testscript"
+commit = "068b6ea1c99b09d15b436aa06929b726321b31e4"
