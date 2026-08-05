@@ -11,6 +11,34 @@ Language support for [testscript](https://pkg.go.dev/github.com/rogpeppe/go-inte
 
 Files ending in `.testscript` are recognized automatically.
 
+## Running testscript files
+
+A testscript file needs its project's test harness to run, so the extension
+marks each file as a runnable with the `testscript-run` tag but deliberately
+does not assume a command. Bind that tag to a project-specific task in
+`.zed/tasks.json` (or to your global `tasks.json`):
+
+```json
+[
+  {
+    "label": "Run testscript $ZED_STEM",
+    "command": "go",
+    "args": [
+      "test",
+      "path/to/go-file-with-main-test.go",
+      "-run",
+      "FuncNameOfTest/$ZED_STEM"
+    ],
+    "tags": ["testscript-run"],
+    "save": "current"
+  }
+]
+```
+
+`$ZED_STEM` is the open testscript filename without its `.testscript` suffix.
+Workspace tasks take precedence over global tasks, so the same tag can be
+configured differently for each project.
+
 ## Development
 
 Install this directory with Zed's **Install Dev Extension** command, then open

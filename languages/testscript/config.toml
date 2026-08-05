@@ -1,4 +1,4 @@
 name = "Testscript"
 grammar = "testscript"
-path_suffixes = ["testscript"]
+path_suffixes = ["testscript", "txt", "txtar"]
 line_comments = ["#"]
